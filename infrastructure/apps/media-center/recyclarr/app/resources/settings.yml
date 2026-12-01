@@ -1,0 +1,7 @@
+---
+# Read once at server startup (reloader restarts the pod when this ConfigMap changes)
+server:
+  schedule:
+    cron: "@daily" # same cadence as the old v8 CronJob
+  logging:
+    files: false # stdout only; don't accumulate log files on the config PVC
