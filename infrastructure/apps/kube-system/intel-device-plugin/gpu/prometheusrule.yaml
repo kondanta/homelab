@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: intel-gpu-plugin
+spec:
+  groups:
+    - name: intel-gpu-plugin.rules
+      rules:
+        - alert: IntelGpuCapacityZero
+          # The series exists only for nodes that have ever advertised i915 (the AMD node never does),
+          # and it drops to 0 (does not disappear) when the plugin loses the device.
+          expr: |-
+            kube_node_status_allocatable{resource="gpu_intel_com_i915"} == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Node {{ $labels.node }} advertises 0 Intel GPUs. Pods requesting gpu.intel.com/i915
+              (Jellyfin) stay Pending. Known cause: operator upgrade leaves the plugin DaemonSet with
+              stale mounts (intel-device-plugins-for-kubernetes#2416); fix by deleting DaemonSet
+              kube-system/intel-gpu-plugin-intel-device-plugin-gpu so the operator recreates it.
