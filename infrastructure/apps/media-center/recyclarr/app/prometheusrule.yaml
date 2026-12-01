@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: recyclarr
+spec:
+  groups:
+    - name: recyclarr.rules
+      rules:
+        # v9 is a long-running server, so a failed sync no longer fails a Job (KubeJobFailed).
+        - alert: RecyclarrSyncFailed
+          expr: |-
+            sum by (recyclarr_sync_job_trigger) (increase(recyclarr_sync_job_duration_seconds_count{namespace="media-center", recyclarr_sync_job_status!="succeeded"}[1h])) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              A recyclarr sync ({{ $labels.recyclarr_sync_job_trigger }}) did not succeed in the last hour;
+              see `kubectl -n media-center logs deploy/recyclarr`
+        # Catches a stuck or dead scheduler (the pod would still look Ready). The series only exists
+        # once the pod has completed a sync, so a freshly started pod does not trigger it.
+        - alert: RecyclarrNoRecentSuccessfulSync
+          expr: |-
+            sum(increase(recyclarr_sync_job_duration_seconds_count{namespace="media-center", recyclarr_sync_job_status="succeeded"}[36h])) == 0
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              recyclarr has not completed a successful sync in 36h (schedule is @daily)

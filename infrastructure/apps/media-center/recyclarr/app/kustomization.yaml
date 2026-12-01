@@ -9,6 +9,7 @@ resources:
   - ocirepository.yaml
   - secret.yaml
   - pvc.yaml
+  - prometheusrule.yaml
 configMapGenerator:
   - name: recyclarr-configmap
     files:
