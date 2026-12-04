@@ -44,7 +44,7 @@ spec:
             - name: pull
               # built from metal/services/ssh-client (alpine + openssh-client, uid 1000 present)
               # renovate: datasource=docker depName=ghcr.io/kondanta/homelab/metal/ssh-client
-              image: ghcr.io/kondanta/homelab/metal/ssh-client:3.24.4@sha256:ae756bf1356ea523a05eace5ccdfdd7f0fdd1ac54634dacd12533ad715a5afe3
+              image: ghcr.io/kondanta/homelab/metal/ssh-client:3.25.0@sha256:fff0c347ca224b14c6e36507fbfed29ad90def23bcafd89545eebad972ffe2b2
               command: ["/bin/sh", "-ec"]
               args:
                 - |
