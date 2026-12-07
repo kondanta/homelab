@@ -19,7 +19,7 @@ spec:
             image:
               repository: foxxmd/multi-scrobbler
               # renovate: datasource=docker depName=foxxmd/multi-scrobbler
-              tag: 0.21.4@sha256:24a3047e6e34788e64bee652ee3a44dd17b13a2786c13e0a9cede96f54b3ac6d
+              tag: 0.21.5@sha256:1af623231a300fa00fc8b563ab7aa4944e44618d8a822b03cbf123413b866f3a
             env:
               TZ: Europe/Oslo
               BASE_URL: https://scrobbler.taylan.dev
