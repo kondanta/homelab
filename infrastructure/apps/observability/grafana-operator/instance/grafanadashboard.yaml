@@ -83,7 +83,7 @@ spec:
   grafanaCom:
     # renovate: depName="Kubernetes / System / API Server"
     id: 15761
-    revision: 22
+    revision: 21
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
@@ -117,7 +117,7 @@ spec:
   grafanaCom:
     # renovate: depName="Kubernetes / Views / Global"
     id: 15757
-    revision: 46
+    revision: 47
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
