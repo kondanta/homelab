@@ -11,7 +11,7 @@ services:
       - multi-scrobbler
 
   multi-scrobbler:
-    image: foxxmd/multi-scrobbler:0.21.5
+    image: foxxmd/multi-scrobbler:0.21.6
     container_name: multi-scrobbler
     env_file:
       - .env
