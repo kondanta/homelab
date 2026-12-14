@@ -1,7 +1,8 @@
 targets:
   discord:
     apprise:
-      url: 'discord://{{ env "DISCORD_WEBHOOK_ID" }}/{{ env "DISCORD_WEBHOOK_TOKEN" }}/'
+      # Discord rejects bodies over 2000 chars (large alert groups); split them.
+      url: 'discord://{{ env "DISCORD_WEBHOOK_ID" }}/{{ env "DISCORD_WEBHOOK_TOKEN" }}/?overflow=split'
 
 routes:
   sonarr-download:
