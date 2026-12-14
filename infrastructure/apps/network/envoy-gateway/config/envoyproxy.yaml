@@ -58,7 +58,8 @@ spec:
       # Envoy samples everything; the collector's tail sampler decides what to keep.
       samplingRate: 100
   shutdown:
-    drainTimeout: 300s
+    # Must stay well under the 5m node drain timeout used during Talos upgrades.
+    drainTimeout: 180s
   logging:
     level:
       default: info
