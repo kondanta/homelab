@@ -40,7 +40,7 @@
     {
       description: "Talos Group",
       groupName: "talos",
-      matchDatasources: ["docker", "aqua"],
+      matchDatasources: ["docker", "aqua", "custom.talos-factory"],
       matchPackageNames: ["/installer/", "/siderolabs/talos/"],
       group: {
         commitMessageTopic: "{{{groupName}}} group",

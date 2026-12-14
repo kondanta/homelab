@@ -8,10 +8,23 @@
       overrideDepName: "{{packageName}}",
     },
     {
-      description: "Override Talos Installer Package Name",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["/factory\\.talos\\.dev/"],
-      overridePackageName: "ghcr.io/siderolabs/installer",
+      // Keep proposing patches of the current minor after the next one ships.
+      description: "Split Talos patch and minor updates",
+      matchPackageNames: ["/siderolabs\\/talos$/"],
+      separateMinorPatch: true,
+    },
+    {
+      // Remove this rule to get the next minor without ticking the dashboard.
+      description: "Talos minor upgrades wait for approval on the Dependency Dashboard",
+      matchPackageNames: ["/siderolabs\\/talos$/"],
+      matchUpdateTypes: ["minor"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      // Without semver, the annotated tuppr version could be offered a release candidate.
+      description: "Compare Talos Factory versions as semver",
+      matchDatasources: ["custom.talos-factory"],
+      versioning: "semver",
     },
   ],
 }
