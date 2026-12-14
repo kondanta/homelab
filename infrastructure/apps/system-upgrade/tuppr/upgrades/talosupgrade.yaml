@@ -6,7 +6,7 @@ metadata:
   name: talos
 spec:
   talos:
-    # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
+    # renovate: datasource=custom.talos-factory depName=siderolabs/talos
     version: v1.14.1
   policy:
     rebootMode: powercycle
@@ -15,3 +15,7 @@ spec:
     - apiVersion: v1
       kind: Node
       expr: status.conditions.exists(c, c.type == "Ready" && c.status == "True")
+    # Do not reboot the next node while replicas are still rebuilding.
+    - apiVersion: longhorn.io/v1beta2
+      kind: Volume
+      expr: status.robustness != 'degraded'
