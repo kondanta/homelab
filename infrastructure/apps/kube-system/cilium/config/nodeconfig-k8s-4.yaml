@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnodeconfig_v2.json
+# k8s-4 (Acer laptop) names its NIC enp8s0, while app/values.yaml pins
+# `devices: enp1s0` for the rest of the fleet. Without an override its agent
+# exits with "unable to determine direct routing device". This overrides that one
+# cilium-config key for k8s-4 only; the other nodes keep the global value.
+# Takes effect when the agent starts, so restart the cilium pod on k8s-4 after the
+# first apply or after changing this file.
+apiVersion: cilium.io/v2
+kind: CiliumNodeConfig
+metadata:
+  name: k8s-4-devices
+  namespace: kube-system
+spec:
+  nodeSelector:
+    matchLabels:
+      kubernetes.io/hostname: k8s-4
+  defaults:
+    devices: enp8s0
