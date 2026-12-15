@@ -35,6 +35,19 @@ spec:
     config:
       clients:
         - url: http://loki.observability.svc.cluster.local:3100/loki/api/v1/push
+    # Overrides (does not merge with) the chart default, so the two control-plane
+    # entries are repeated. The slow-disk entry lets promtail run on k8s-4, which
+    # is tainted to keep Longhorn and ordinary workloads off its HDD.
+    tolerations:
+      - key: node-role.kubernetes.io/master
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.homelab/slow-disk
+        operator: Exists
+        effect: NoSchedule
     resources:
       requests:
         cpu: 50m
