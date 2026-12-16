@@ -137,7 +137,7 @@ spec:
               DISABLE_GOOGLE_CHROME: "1"
             image:
               repository: gotenberg/gotenberg
-              tag: 8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+              tag: 9.15.0@sha256:ac578fce188c065185f9d42e7799d989ad64c06536e166b7e890b113c48c2761
             resources:
               requests:
                 cpu: 10m
