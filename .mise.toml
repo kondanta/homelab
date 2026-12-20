@@ -9,7 +9,7 @@ JUST_UNSTABLE = "1"
 LEFTHOOK_OUTPUT = "false"
 
 [tools]
-"aqua:casey/just" = "1.59.0"
+"aqua:casey/just" = "1.60.0"
 "aqua:cilium/cilium-cli" = "0.20.3"
 "aqua:cli/cli" = "2.108.0"
 "aqua:cloudflare/cloudflared" = "2026.12.2"
