@@ -1,8 +1,7 @@
 ---
 services:
   caddy:
-    build: .
-    image: caddy-custom:latest
+    image: ghcr.io/kondanta/homelab/metal/caddy:2.11.2
     container_name: caddy
     restart: unless-stopped
     hostname: caddy
