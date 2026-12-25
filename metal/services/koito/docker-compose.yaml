@@ -1,7 +1,7 @@
 ---
 services:
   koito:
-    image: gabehf/koito:v0.3.2
+    image: gabehf/koito:v0.3.3
     container_name: koito
     ports:
       - "4110:4110"
