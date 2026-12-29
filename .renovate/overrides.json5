@@ -14,11 +14,11 @@
       separateMinorPatch: true,
     },
     {
-      // Remove this rule to get the next minor without ticking the dashboard.
-      description: "Talos minor upgrades wait for approval on the Dependency Dashboard",
+      // Also covers talosctl in .mise.toml, which "Auto-merge Mise tools" would otherwise merge without a PR.
+      description: "Talos minor upgrades always wait for a manual merge",
       matchPackageNames: ["/siderolabs\\/talos$/"],
       matchUpdateTypes: ["minor"],
-      dependencyDashboardApproval: true,
+      automerge: false,
     },
     {
       // Without semver, the annotated tuppr version could be offered a release candidate.
