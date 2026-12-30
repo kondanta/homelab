@@ -22,6 +22,7 @@ _... powered by Talos, Kubernetes and GitHub Actions_
 ![Pods](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.taylan.dev%2Fcluster_pod_count&style=for-the-badge&logoColor=white&labelColor=%239386ff&color=%235548bf)
 ![Memory Usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.taylan.dev%2Fcluster_memory_usage&style=for-the-badge&logoColor=white&labelColor=%239386ff&color=%235548bf)
 ![CPU Usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.taylan.dev%2Fcluster_cpu_usage&style=for-the-badge&logoColor=white&labelColor=%239386ff&color=%235548bf)
+![Power Usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.taylan.dev%2Fhomelab_power_usage&style=for-the-badge&logoColor=white&labelColor=%239386ff&color=%235548bf)
 
 </div>
 

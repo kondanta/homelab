@@ -74,3 +74,10 @@ metrics:
       - { color: "green", min: 0, max: 0 }
       - { color: "red", min: 1, max: 9999 }
     title: Alerts
+
+  - name: homelab_power_usage
+    query: round(last_over_time(homeassistant_sensor_power_w{entity="sensor.living_room_plugsgen3homelab_power"}[5m]))
+    suffix: "W"
+    colors:
+      - { color: "green", min: 0, max: 9999 }
+    title: Power

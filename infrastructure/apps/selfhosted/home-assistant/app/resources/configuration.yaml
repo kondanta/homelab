@@ -1,6 +1,8 @@
 default_config:
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 10.244.0.0/16
+# Scraped by vmagent. Unauthenticated, so keep the filter to non-sensitive entities.
+prometheus:
+  requires_auth: false
+  filter:
+    include_entities:
+      - sensor.living_room_plugsgen3homelab_power
