@@ -1,0 +1,319 @@
+title: Electricity
+views:
+- title: Now
+  path: now
+  icon: mdi:flash
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Plugs
+      icon: mdi:power-plug
+    - type: markdown
+      content: '{% set w = states(''sensor.living_room_plugsgen3homelab_power'')|float(0) + states(''sensor.living_room_plugsgen3taylanpc_power'')|float(0) + states(''sensor.living_room_plugsgen3${HA_PC2_PLUG}_power'')|float(0) %}
+
+        {% set p = states(''sensor.fortum_account_price_per_kwh_no1'')|float(0) / 100 %}
+
+        ## {{ w|round }} W on the plugs
+
+        **{{ (w/1000*p)|round(2) }} NOK/hour** · about {{ (w/1000*p*24*30)|round }} NOK/month at this load and price'
+      grid_options:
+        columns: full
+    - type: tile
+      entity: sensor.living_room_plugsgen3homelab_power
+      name: Homelab
+      icon: mdi:server
+      color: blue
+      features:
+      - type: trend-graph
+        hours_to_show: 24
+      grid_options:
+        columns: full
+    - type: tile
+      entity: sensor.living_room_plugsgen3taylanpc_power
+      name: Taylan PC
+      icon: mdi:desktop-tower-monitor
+      color: purple
+      features:
+      - type: trend-graph
+        hours_to_show: 24
+      grid_options:
+        columns: full
+    - type: tile
+      entity: sensor.living_room_plugsgen3${HA_PC2_PLUG}_power
+      name: ${HA_PC2_NAME} PC
+      icon: mdi:desktop-tower
+      color: pink
+      features:
+      - type: trend-graph
+        hours_to_show: 24
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Spot price
+      icon: mdi:cash
+    - type: gauge
+      entity: sensor.fortum_account_price_per_kwh_no1
+      name: Now (øre/kWh)
+      min: 0
+      max: 400
+      needle: true
+      segments:
+      - from: 0
+        color: green
+      - from: 150
+        color: orange
+      - from: 250
+        color: red
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.fortum_account_tomorrow_max_price_no1
+      name: Tomorrow peak
+      vertical: true
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: statistics-graph
+      title: Last 7 days
+      entities:
+      - fortum:hourly_price_${HA_METERING_POINT}
+      stat_types:
+      - mean
+      chart_type: line
+      period: hour
+      days_to_show: 7
+      grid_options:
+        columns: full
+    - type: heading
+      heading: Grid
+      icon: mdi:leaf
+    - type: tile
+      entity: sensor.electricity_maps_co2_intensity
+      name: CO2 intensity
+      grid_options: &id001
+        columns: 6
+    - type: tile
+      entity: sensor.electricity_maps_grid_fossil_fuel_percentage
+      name: Fossil share
+      grid_options: *id001
+  - type: grid
+    cards:
+    - type: heading
+      heading: Whole home (about 1 day behind)
+      icon: mdi:home-lightning-bolt
+    - type: statistic
+      name: This month
+      entity: fortum:hourly_cost_${HA_METERING_POINT}
+      icon: mdi:cash
+      stat_type: change
+      period:
+        calendar:
+          period: month
+          offset: 0
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: statistic
+      name: Last month
+      entity: fortum:hourly_cost_${HA_METERING_POINT}
+      icon: mdi:cash-clock
+      stat_type: change
+      period:
+        calendar:
+          period: month
+          offset: -1
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: statistic
+      name: This month
+      entity: fortum:hourly_consumption_${HA_METERING_POINT}
+      icon: mdi:flash
+      stat_type: change
+      period:
+        calendar:
+          period: month
+          offset: 0
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: statistic
+      name: Last month
+      entity: fortum:hourly_consumption_${HA_METERING_POINT}
+      icon: mdi:flash-outline
+      stat_type: change
+      period:
+        calendar:
+          period: month
+          offset: -1
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: statistics-graph
+      title: NOK per day
+      entities:
+      - fortum:hourly_cost_${HA_METERING_POINT}
+      stat_types:
+      - change
+      chart_type: bar
+      period: day
+      days_to_show: 30
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: UPS
+      icon: mdi:battery-charging
+    - type: tile
+      entity: sensor.living_room_cyberpower_status
+      name: Status
+      grid_options: &id003
+        columns: full
+      icon: mdi:power-plug-battery
+    - type: tile
+      entity: sensor.living_room_cyberpower_load
+      name: Load
+      grid_options: *id001
+      features: &id002
+      - type: trend-graph
+        hours_to_show: 24
+    - type: tile
+      entity: sensor.living_room_cyberpower_battery_charge
+      name: Battery
+      grid_options: *id001
+    - type: tile
+      entity: sensor.cyberpower_battery_runtime
+      name: Runtime
+      grid_options: *id001
+    - type: tile
+      entity: sensor.living_room_cyberpower_input_voltage
+      name: Mains
+      grid_options: *id001
+      features: *id002
+  - type: grid
+    cards:
+    - type: heading
+      heading: Homelab room
+      icon: mdi:thermometer
+    - type: tile
+      entity: sensor.living_room_shellyhtg3_thermostad_temperature
+      name: Temperature
+      grid_options: *id001
+      features: *id002
+    - type: tile
+      entity: sensor.living_room_shellyhtg3_thermostad_humidity
+      name: Humidity
+      grid_options: *id001
+      features: *id002
+- title: History
+  path: history
+  icon: mdi:chart-bar
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: energy-date-selection
+      grid_options:
+        columns: full
+    - type: energy-usage-graph
+      grid_options:
+        columns: full
+    - type: energy-sources-table
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Per plug
+      icon: mdi:power-plug
+    - type: statistics-graph
+      title: kWh per day
+      entities:
+      - entity: sensor.living_room_plugsgen3homelab_energy
+        name: Homelab
+      - entity: sensor.living_room_plugsgen3taylanpc_energy
+        name: Taylan PC
+      - entity: sensor.living_room_plugsgen3${HA_PC2_PLUG}_energy
+        name: ${HA_PC2_NAME} PC
+      stat_types:
+      - change
+      chart_type: bar
+      period: day
+      days_to_show: 14
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Long term
+      icon: mdi:calendar
+    - type: statistics-graph
+      title: kWh per month
+      entities:
+      - fortum:hourly_consumption_${HA_METERING_POINT}
+      stat_types:
+      - change
+      chart_type: bar
+      period: month
+      days_to_show: 365
+      grid_options:
+        columns: full
+    - type: statistics-graph
+      title: NOK per month
+      entities:
+      - fortum:hourly_cost_${HA_METERING_POINT}
+      stat_types:
+      - change
+      chart_type: bar
+      period: month
+      days_to_show: 365
+      grid_options:
+        columns: full
+  - type: grid
+    cards:
+    - type: heading
+      heading: Capacity tier
+      icon: mdi:speedometer
+    - type: statistics-graph
+      title: Highest hour per day (kWh)
+      entities:
+      - fortum:hourly_consumption_${HA_METERING_POINT}
+      stat_types:
+      - max
+      chart_type: bar
+      period: day
+      days_to_show: 31
+      grid_options: *id003
+  - type: grid
+    cards:
+    - type: heading
+      heading: Weather effect
+      icon: mdi:snowflake-thermometer
+    - type: statistics-graph
+      title: kWh per day
+      entities:
+      - fortum:hourly_consumption_${HA_METERING_POINT}
+      stat_types:
+      - change
+      chart_type: bar
+      period: day
+      days_to_show: 60
+      grid_options: *id003
+    - type: statistics-graph
+      title: Outdoor temperature
+      entities:
+      - fortum:hourly_temperature_${HA_METERING_POINT}
+      stat_types:
+      - mean
+      chart_type: line
+      period: day
+      days_to_show: 60
+      grid_options: *id003
