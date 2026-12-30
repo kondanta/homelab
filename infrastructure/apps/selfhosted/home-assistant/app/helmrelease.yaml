@@ -22,6 +22,8 @@ spec:
               tag: 2026.12.4@sha256:1888e29a893b578dd3a2dc7ec9a01672f9a5b6cf59adeb4186a50be21b7e3e74
             env:
               TZ: Europe/Oslo
+              # Image default is /usr/local (root-owned): custom integration requirements fail to install.
+              PYTHONUSERBASE: /config/deps
             ports:
               - name: http
                 containerPort: &port 8123
