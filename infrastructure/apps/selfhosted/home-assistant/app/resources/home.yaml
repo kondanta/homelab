@@ -85,10 +85,35 @@ views:
       heading: Air
       icon: mdi:air-purifier
     - type: tile
-      entity: switch.philips_airpurifier_purifier
+      entity: fan.living_room_ac0950
       name: Purifier
-      grid_options: *id003
-      icon: mdi:air-purifier
+      features:
+      - type: fan-preset-modes
+      grid_options:
+        columns: full
+    - type: tile
+      entity: sensor.living_room_ac0950_pm2_5
+      name: PM2.5
+      features:
+      - type: trend-graph
+        hours_to_show: 24
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.living_room_ac0950_indoor_allergen_index
+      name: Allergen index
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.living_room_ac0950_nanoprotect_filter
+      name: HEPA filter
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.living_room_ac0950_pre_filter
+      name: Pre-filter
+      grid_options:
+        columns: 6
     - type: heading
       heading: Power
       icon: mdi:flash
