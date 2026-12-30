@@ -88,6 +88,12 @@ spec:
           - path: /config/configuration.yaml
             subPath: configuration.yaml
             readOnly: true
+          - path: /config/dashboards/electricity.yaml
+            subPath: electricity.yaml
+            readOnly: true
+          - path: /config/dashboards/home.yaml
+            subPath: home.yaml
+            readOnly: true
       tmpfs:
         type: emptyDir
         advancedMounts:

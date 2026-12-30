@@ -8,9 +8,12 @@ resources:
   - helmrelease.yaml
   - ocirepository.yaml
   - pvc.yaml
+  - vmservicescrape.yaml
 configMapGenerator:
   - name: home-assistant-config
     files:
       - configuration.yaml=./resources/configuration.yaml
+      - electricity.yaml=./resources/electricity.yaml
+      - home.yaml=./resources/home.yaml
 generatorOptions:
   disableNameSuffixHash: true

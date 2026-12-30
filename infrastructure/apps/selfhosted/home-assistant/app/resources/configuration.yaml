@@ -1,6 +1,22 @@
 default_config:
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 10.244.0.0/16
+# Scraped by vmagent. Unauthenticated, so keep the filter to non-sensitive entities.
+prometheus:
+  requires_auth: false
+  filter:
+    include_entities:
+      - sensor.living_room_plugsgen3homelab_power
+
+# Git-managed dashboards, read-only in the UI. URL paths need a hyphen.
+lovelace:
+  dashboards:
+    dash-home:
+      mode: yaml
+      title: Home
+      icon: mdi:home
+      filename: dashboards/home.yaml
+    dash-electricity:
+      mode: yaml
+      title: Electricity
+      icon: mdi:flash
+      filename: dashboards/electricity.yaml
